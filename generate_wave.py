@@ -4,9 +4,10 @@ thousands of pages ship with a single push (no per-file approvals)."""
 import os, itertools, sys
 
 TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
+START = int(os.environ.get('START', '0'))
+BASE = os.environ.get('BASE_URL', 'https://iamdenny.github.io/denny-vertical-apps')
 OUT = sys.argv[2] if len(sys.argv) > 2 else "_site"
 GA = "G-1468N9BD7R"
-BASE = "https://iamdenny.github.io/denny-vertical-apps"
 
 TRADES = ("florist bakery butcher cafe restaurant bar pub brewery winery distillery cheese-shop "
 "seafood-market produce-stand plant-shop nursery hardware-store bike-shop ski-rental boat-rental "
@@ -84,7 +85,7 @@ def main():
     # wave 2: trade x angle x city
     for trade, (aslug, aname, adesc), city in itertools.product(TRADES, ANGLES, CITIES):
         combos.append((f"{trade}-{aslug}-{city}", trade, aname, adesc, city))
-    for slug, trade, aname, adesc, city in combos:
+    for slug, trade, aname, adesc, city in combos[START:]:
         if count >= TARGET:
             break
         audience = trade.replace('-', ' ') + 's'
